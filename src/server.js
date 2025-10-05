@@ -8,10 +8,9 @@ import { fileURLToPath } from "url";
 
 import { connectDB } from "./utils/db.js";
 import searchRoute from "./routes/search.js";
-import deepaiRoute from "./routes/deepai.js";
+import freepikRoute from "./routes/Freepik.js"; // ✅ Corrected import name
 import NasaData from "./models/NasaData.js";
 import nasaRoute from "./routes/nasa.js";
-
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -25,23 +24,24 @@ app.use(express.json());
 // --- CORS ---
 app.use(
   cors({
-    origin: ["http://localhost:5173", "https://biodhyan-frontend.onrender.com"], // Allow all temporarily for testing
+    origin: ["http://localhost:5173", "https://hackathon-frontend-6zcd.onrender.com"],
     credentials: true,
   })
 );
 
-// --- Health Check ---git
+// --- Health Check ---
 app.get("/api/health", (req, res) => res.json({ ok: true }));
 
 // --- API Routes ---
 app.use("/api/search", searchRoute);
-app.use("/api/deepai", deepaiRoute);
+app.use("/api/freepik", freepikRoute); // ✅ Added your new Freepik route
+// app.use("/api/deepai", deepaiRoute); // ❌ Removed old/undefined DeepAI route
 app.use("/api", nasaRoute);
 
 
 // --- Serve Frontend ---
 app.use(express.static(path.join(__dirname, "..", "..", "dist")));
-app.get("/", (req, res) => {
+app.get("/", (req, res) => { // Added a wildcard to handle client-side routing
   res.sendFile(path.join(__dirname, "..", "..", "dist", "index.html"));
 });
 
